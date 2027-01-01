@@ -6,6 +6,8 @@ export type Flag = { name: string; level: Level; why: string; instead: string; h
 export type Product = {
   code?: string; name: string; brand?: string; image?: string; ingredients: string[]; packaging: string[];
   additives?: string[]; complete: boolean; nutri?: string; nova?: number; source?: string;
+  /** Set by the web search agent. */
+  sources?: string[]; exact?: boolean; fullList?: boolean; versions?: string[];
 };
 
 export const rules: Rule[] = [

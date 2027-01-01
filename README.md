@@ -10,6 +10,14 @@ Scan a barcode, search a product, or photograph an ingredient list. The app flag
    - iPhone: Safari > Share > Add to Home Screen
    - Android: Chrome > menu > Add to Home screen
 
+## Turn on web search
+When the product databases have no ingredients, Claude searches the web for them. It stays off until both of these are set in Vercel (Settings > Environment Variables), followed by a redeploy:
+- `ANTHROPIC_API_KEY`: create one at https://platform.claude.com. API usage is billed separately from a Claude subscription. Set a monthly spend limit there.
+- `ACCESS_CODE`: a long phrase you make up. The app asks for it once per device, so strangers can't spend your credit.
+
+Optional: `ANTHROPIC_MODEL` (default `claude-sonnet-5-6`).
+The agent is in `lib/agent.ts`. It drops any list it can't link to a page it actually opened or found.
+
 ## Run it on your computer
     npm install
     npm run dev
